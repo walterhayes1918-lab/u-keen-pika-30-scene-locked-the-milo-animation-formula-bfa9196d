@@ -1,42 +1,30 @@
 # Scene-Locked: The Milo Animation Formula
 
 [![make.fun bounty](https://make.fun/badge/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d.svg)](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d)
-[![rank](https://make.fun/badge/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/walterhayes1918-lab/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/rank.svg)](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d)
-[![reward](https://make.fun/badge/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/walterhayes1918-lab/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/reward.svg)](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d)
+[![rank](https://make.fun/badge/walterhayes1918-lab/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/rank.svg)](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d)
+[![reward](https://make.fun/badge/walterhayes1918-lab/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d/reward.svg)](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d)
 
-A followable formula for AI animation video of Milo the Orange Cat and
-the Rain Lantern — an entry for the [make.fun bounty of the same
-name](https://make.fun/bounty/u-keen-pika-30-scene-locked-the-milo-animation-formula-bfa9196d).
-One immutable Milo block pasted into every prompt, one glow number
-that only ever rises (0 → 20 → 55 → 80 → 100), and three locks — cat,
-light, sound — that hold character, sound design and look steady from
-the first rainy street to the lantern's glow.
+**THE LANTERN LOCK** is a repeatable formula for making a short Milo
+animation where the scene stays locked across shots: one Milo
+description block pasted verbatim into every prompt, a
+lantern-brightness scale that only rises (0 / 20 / 55 / 80 / 100) so
+light continuity is measurable, and three locks — cat, light, sound —
+enforced by an exact toolchain (Midjourney v6 with `--seed 4217`,
+Kling 1.6 at creativity 0.3, ElevenLabs with fixed voice settings,
+CapCut with a saved subtitle preset) and a four-check per-scene QC
+gate. It includes a five-scene script, "Milo and the Rain Lantern",
+and a copy-paste skeleton you can reuse for your own character.
 
-## The formula
+## How to run
 
-The full text is in `main.py` (`TEXT`). In short: **The Milo Block** —
-five details in the same order and words in every prompt (orange tabby,
-amber eyes, white chest patch, notched left ear, tail low and curled),
-plus seed 4217 and one reference still. **The Glow Dial** — the
-lantern's glow percentage is written into every prompt and rises
-monotonically across five scenes. **The Three Locks** — cat, one
-dominant light source per scene, one rain bed / one music motif / one
-narrator voice. **Tool chain** — Midjourney v6 stills, Kling 1.6
-image-to-video at creativity 0.3, ElevenLabs narration, one 72 BPM
-piano loop, CapCut grade (teal shadows, warm highlights, +10 orange
-saturation), H.264 12 Mbps. **QC gate** after each scene — ear notch,
-amber eyes, glow number on the dial, rain bed uninterrupted — before
-the next scene is generated. It is applied scene by scene to Milo's
-story: the rainy street (glow 0), the puddle lantern (20), the first
-spark (55), the walk home (80), the glow at the window (100).
-
-## How it works
-
-`main.py` (Python 3.13, standard library only) writes the formula to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`) and prints
-the path. It is deterministic: every run writes the same text.
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
-cat /tmp/out/entry.txt
+```bash
+python3 main.py
 ```
+
+Writes the full formula text to `entry.txt` in the output directory
+(`$MAKEFUN_OUTPUT_DIR`, defaulting to `/output`). Python 3, standard
+library only, deterministic — byte-identical on every run.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
